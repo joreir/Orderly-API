@@ -1,18 +1,17 @@
 const express = require('express');
-const { db, admin } = require('./firebase');
+const { notFoundHandler, errorHandler } = require('./middleware/error');
+
+const productRoutes = require('./routes/product_route');
+const orderRoutes = require('./routes/order_route');
 
 const app = express();
 app.use(express.json());
 
-app.post('/test', async (req, res) => {
-  try {
-    const doc = await db.collection('test').add({
-      timestamp: admin.firestore.FieldValue.serverTimestamp()
-    });
-    res.json({ success: true, id: doc.id });
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
-});
+app.use('/api/v1/productos', productRoutes);
+app.use('/api/v1/ordenes', orderRoutes);
 
-app.listen(3000);
+app.use(notFoundHandler);
+app.use(errorHandler);
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log(`API ejecutándose en puerto ${PORT}`));
