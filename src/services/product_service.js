@@ -6,6 +6,7 @@ const create = async (payload) => {
   if (errors.length) {
     const err = new Error('Validación fallida');
     err.statusCode = 400;
+    err.code = 'VALIDATION_ERROR';
     err.details = errors;
     throw err;
   }
@@ -14,6 +15,7 @@ const create = async (payload) => {
   if (duplicates && duplicates.length) {
     const err = new Error('El nombre del producto ya existe');
     err.statusCode = 409;
+    err.code = 'DUPLICATE_PRODUCT';
     throw err;
   }
 
@@ -30,6 +32,7 @@ const getById = async (id) => {
   if (!product) {
     const err = new Error('Producto no encontrado');
     err.statusCode = 404;
+    err.code = 'PRODUCT_NOT_FOUND';
     throw err;
   }
   return product;
@@ -40,6 +43,7 @@ const update = async (id, payload) => {
   if (!existing) {
     const err = new Error('Producto no encontrado');
     err.statusCode = 404;
+    err.code = 'PRODUCT_NOT_FOUND';
     throw err;
   }
 
@@ -47,6 +51,7 @@ const update = async (id, payload) => {
   if (errors.length) {
     const err = new Error('Validación fallida');
     err.statusCode = 400;
+    err.code = 'VALIDATION_ERROR';
     err.details = errors;
     throw err;
   }
@@ -57,6 +62,7 @@ const update = async (id, payload) => {
     if (isDuplicate) {
       const err = new Error('El nombre del producto ya existe');
       err.statusCode = 409;
+      err.code = 'DUPLICATE_PRODUCT';
       throw err;
     }
   }
@@ -75,6 +81,7 @@ const remove = async (id) => {
   if (!existing) {
     const err = new Error('Producto no encontrado');
     err.statusCode = 404;
+    err.code = 'PRODUCT_NOT_FOUND';
     throw err;
   }
   await productRepo.deleteById(id);

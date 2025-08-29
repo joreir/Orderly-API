@@ -5,9 +5,6 @@ const create = async (req, res, next) => {
     const created = await orderService.create(req.body);
     res.status(201).json({ success: true, data: created });
   } catch (err) {
-    if (err.details) {
-      return res.status(err.statusCode || 400).json({ errors: err.details });
-    }
     next(err);
   }
 };

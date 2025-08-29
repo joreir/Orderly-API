@@ -5,9 +5,6 @@ const create = async (req, res, next) => {
     const created = await productService.create(req.body);
     res.status(201).json({ success: true, data: created });
   } catch (err) {
-    if (err.details) {
-      return res.status(err.statusCode || 400).json({ errors: err.details });
-    }
     next(err);
   }
 };
@@ -35,9 +32,6 @@ const update = async (req, res, next) => {
     const updated = await productService.update(req.params.id, req.body);
     res.json({ success: true, data: updated });
   } catch (err) {
-    if (err.details) {
-      return res.status(err.statusCode || 400).json({ errors: err.details });
-    }
     next(err);
   }
 };

@@ -10,6 +10,7 @@ const createOrderWithTransaction = async ({ producto_id, cantidad }) => {
     if (!productDoc.exists) {
       const error = new Error('Producto no encontrado');
       error.statusCode = 404;
+      error.code = 'PRODUCT_NOT_FOUND';
       throw error;
     }
 
@@ -18,6 +19,12 @@ const createOrderWithTransaction = async ({ producto_id, cantidad }) => {
     if (productData.stock < Number(cantidad)) {
       const error = new Error(`Stock insuficiente. Disponible: ${productData.stock}, Solicitado: ${cantidad}`);
       error.statusCode = 400;
+      error.code = 'INSUFFICIENT_STOCK';
+      error.details = {
+        available: productData.stock,
+        requested: cantidad,
+        product_id: producto_id
+      };
       throw error;
     }
 

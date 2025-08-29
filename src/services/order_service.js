@@ -6,6 +6,7 @@ const create = async (payload) => {
   if (errors.length) {
     const err = new Error('Validación fallida');
     err.statusCode = 400;
+    err.code = 'VALIDATION_ERROR';
     err.details = errors;
     throw err;
   }
